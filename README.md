@@ -34,6 +34,10 @@ A demo rögzített szintetikus idővel dolgozik. Egyetlen megnevezett dokumentum
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | GFLO, OctoPush, OctoPass, SoulCraft és külső referenciák |
 | [ADR-0001](docs/decisions/0001-offline-lab.md) | Az első javasolt alapdöntés |
 
+## OctoPush MCP-profil (v0.2 labor)
+
+[src/octopush-mcp.mjs](src/octopush-mcp.mjs): egy ember több AI-agentnek ad szűk, lejáró, visszavonható grantet az OctoPush MCP-eszközeire; minden agent egy MCP-klienshez kötött. A RED jóváhagyás agentnek nem adható, és azonos gazdájú agentek nem bírálhatják egymást függetlenként. Döntés: [ADR-0002](docs/decisions/0002-octopush-mcp-profile.md). Golden vectorok: [vectors/octopush-mcp-v0.2.json](vectors/octopush-mcp-v0.2.json) (`npm run vectors` újragenerálja). Ez is szimuláció, `authority: false`.
+
 ## Alapelvek és státusz
 
 - Ember, szervezet, agent és szolgáltatás külön entitásfajta. Az ellenőrző szerep, nem személyazonosság.

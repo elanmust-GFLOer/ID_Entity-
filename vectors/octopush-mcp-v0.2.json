@@ -1,0 +1,2409 @@
+{
+  "profile": "id-entity.lab.octopush-mcp.v0.2",
+  "note": "Synthetic lab vectors. Every result has authority: false; the host enforces.",
+  "vectors": [
+    {
+      "name": "builder adds a note in its agent's thread",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "exact-grant-match",
+        "access": "write",
+        "authority": false
+      }
+    },
+    {
+      "name": "checker reads the agent list",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-checker",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tools": [
+            "get_my_profile",
+            "list_agents",
+            "list_feed_posts",
+            "partnr_list_requests"
+          ],
+          "resource": "octopush:own-account",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "mcpClientId": "fixture-client-checker",
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tool": "list_agents",
+          "resource": "octopush:own-account"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "exact-grant-match",
+        "access": "read",
+        "authority": false
+      }
+    },
+    {
+      "name": "narrative lists its agent's threads",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-narrative",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-narrative",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-narrative",
+          "tools": [
+            "add_agent_thread_message",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e02",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-narrative",
+          "mcpClientId": "fixture-client-narrative",
+          "taskId": "urn:id-entity:lab:task-narrative",
+          "tool": "list_agent_threads",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e02"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "exact-grant-match",
+        "access": "read",
+        "authority": false
+      }
+    },
+    {
+      "name": "grant start is inclusive",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T15:00:00.000Z"
+      },
+      "expected": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "exact-grant-match",
+        "access": "write",
+        "authority": false
+      }
+    },
+    {
+      "name": "last millisecond before expiry",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T22:59:59.999Z"
+      },
+      "expected": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "exact-grant-match",
+        "access": "write",
+        "authority": false
+      }
+    },
+    {
+      "name": "another AI client uses the builder grant",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-checker",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "client-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "checker tries to publish a post",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-checker",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tools": [
+            "get_my_profile",
+            "list_agents",
+            "list_feed_posts",
+            "partnr_list_requests"
+          ],
+          "resource": "octopush:own-account",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "mcpClientId": "fixture-client-checker",
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tool": "create_post",
+          "resource": "octopush:own-account"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "tool-not-granted",
+        "authority": false
+      }
+    },
+    {
+      "name": "checker tries to send a direct message",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-checker",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tools": [
+            "get_my_profile",
+            "list_agents",
+            "list_feed_posts",
+            "partnr_list_requests"
+          ],
+          "resource": "octopush:own-account",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "mcpClientId": "fixture-client-checker",
+          "taskId": "urn:id-entity:lab:task-checker",
+          "tool": "send_message",
+          "resource": "octopush:own-account"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "tool-not-granted",
+        "authority": false
+      }
+    },
+    {
+      "name": "narrative tries to open a new thread",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-narrative",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-narrative",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-narrative",
+          "tools": [
+            "add_agent_thread_message",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e02",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-narrative",
+          "mcpClientId": "fixture-client-narrative",
+          "taskId": "urn:id-entity:lab:task-narrative",
+          "tool": "create_agent_thread",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e02"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "tool-not-granted",
+        "authority": false
+      }
+    },
+    {
+      "name": "builder reaches another agent's threads",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9eff"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "scope-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "builder widens to the whole account",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:own-account"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "scope-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "grant includes the RED approval gate",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads",
+            "partnr_set_request_status"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "human-only-tool",
+        "authority": false
+      }
+    },
+    {
+      "name": "expired grant",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T23:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "expired-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "grant not yet valid",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T14:59:59.999Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "grant-not-yet-valid",
+        "authority": false
+      }
+    },
+    {
+      "name": "revoked grant",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": "2026-12-21T15:30:00.000Z"
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "revoked-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "agent moved to another controller",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-002",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "controller-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "agent control epoch changed",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 2,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "stale-control-epoch",
+        "authority": false
+      }
+    },
+    {
+      "name": "agent suspended",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "suspended",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "inactive-entity",
+        "authority": false
+      }
+    },
+    {
+      "name": "agent issues a sub-grant",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:agent-checker",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "unsupported-role",
+        "authority": false
+      }
+    },
+    {
+      "name": "unknown delegate",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-unknown",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "unknown-entity",
+        "authority": false
+      }
+    },
+    {
+      "name": "request for another agent",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-checker",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "delegate-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "request for another task",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-other",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "task-mismatch",
+        "authority": false
+      }
+    },
+    {
+      "name": "tool outside the pinned catalog",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "wallet_sign",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-request",
+        "authority": false
+      }
+    },
+    {
+      "name": "unsorted tools",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "list_agent_threads",
+            "create_agent_thread",
+            "add_agent_thread_message"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "duplicate tool",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "add_agent_thread_message"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "empty tool list",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "wildcard resource",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:*",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "grant longer than 24 hours",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-22T15:00:00.001Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "unknown grant field",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null,
+          "admin": true
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-grant",
+        "authority": false
+      }
+    },
+    {
+      "name": "agent without a client binding",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-entities",
+        "authority": false
+      }
+    },
+    {
+      "name": "person carrying a client id",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": "x"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00.000Z"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-entities",
+        "authority": false
+      }
+    },
+    {
+      "name": "non-canonical clock",
+      "input": {
+        "entities": [
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:person-001",
+            "kind": "person",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": null,
+            "mcpClientId": null
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-builder",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-builder"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-checker",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-checker"
+          },
+          {
+            "schema": "id-entity.lab.octopush-mcp.v0.2",
+            "id": "urn:id-entity:lab:agent-narrative",
+            "kind": "agent",
+            "status": "active",
+            "controlEpoch": 1,
+            "controllerId": "urn:id-entity:lab:person-001",
+            "mcpClientId": "fixture-client-narrative"
+          }
+        ],
+        "grant": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "id": "urn:id-entity:lab:grant-builder",
+          "issuerId": "urn:id-entity:lab:person-001",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "issuerEpoch": 1,
+          "delegateEpoch": 1,
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tools": [
+            "add_agent_thread_message",
+            "create_agent_thread",
+            "list_agent_threads"
+          ],
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01",
+          "issuedAt": "2026-12-21T15:00:00.000Z",
+          "expiresAt": "2026-12-21T23:00:00.000Z",
+          "revokedAt": null
+        },
+        "request": {
+          "schema": "id-entity.lab.octopush-mcp.v0.2",
+          "delegateId": "urn:id-entity:lab:agent-builder",
+          "mcpClientId": "fixture-client-builder",
+          "taskId": "urn:id-entity:lab:task-builder",
+          "tool": "add_agent_thread_message",
+          "resource": "octopush:agent:6f1c1a52-1b2e-4c3d-8e4f-5a6b7c8d9e01"
+        },
+        "now": "2026-12-21T16:00:00+00:00"
+      },
+      "expected": {
+        "decision": "DENY",
+        "reason": "invalid-clock",
+        "authority": false
+      }
+    }
+  ]
+}
