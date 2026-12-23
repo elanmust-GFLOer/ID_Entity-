@@ -88,3 +88,13 @@ test("distinct operators are only claimed independent, never proven", () => {
   assert.equal(assessReviewerIndependence({ entities, authorId: "x", reviewerId: "y" }).reason, "unknown-entity");
   assert.equal(assessReviewerIndependence().reason, "invalid-entities");
 });
+
+test("duplicate entity ids are refused, whatever their order (Codex review)", () => {
+  const [, builder, checker] = f.entities;
+  const other = { ...f.entities[0], id: "urn:id-entity:lab:person-002" };
+  const forged = { ...checker, controllerId: other.id };
+  for (const entities of [[forged, ...f.entities, other], [...f.entities, other, forged]])
+    assert.deepEqual(
+      assessReviewerIndependence({ entities, authorId: builder.id, reviewerId: checker.id }),
+      { independent: false, reason: "duplicate-entity-id" });
+});

@@ -130,6 +130,9 @@ export function evaluateOctoPushCall(input) {
 export function assessReviewerIndependence({ entities, authorId, reviewerId } = {}) {
   if (!Array.isArray(entities) || !entities.every(validEntity))
     return Object.freeze({ independent: false, reason: "invalid-entities" });
+  // Ambiguous identity state is never resolved by list order (same rule as evaluateOctoPushCall).
+  if (new Set(entities.map(e => e.id)).size !== entities.length)
+    return Object.freeze({ independent: false, reason: "duplicate-entity-id" });
   const author = entities.find(e => e.id === authorId);
   const reviewer = entities.find(e => e.id === reviewerId);
   if (!author || !reviewer) return Object.freeze({ independent: false, reason: "unknown-entity" });
